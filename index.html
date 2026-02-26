@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Official Baadshah Broking - Premium Trading Signals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-blue: #00D4FF;
+            --neon-green: #00FF88;
+            --gold: #FFD700;
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Container */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Top Banner */
+        .top-banner {
+            background: linear-gradient(90deg, #0088cc, #00a8e8);
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 136, 204, 0.3);
+        }
+
+        .top-banner a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        /* DP Container with Glow */
+        .dp-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .dp-glow {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green), var(--gold), var(--neon-blue));
+            background-size: 400% 400%;
+            animation: glowRotate 3s linear infinite, pulse 2s ease-in-out infinite;
+            filter: blur(15px);
+            opacity: 0.7;
+            z-index: -1;
+        }
+
+        @keyframes glowRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+
+        .dp {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: var(--neon-blue);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            border: 3px solid var(--dark-bg);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, var(--neon-blue) 50%, var(--neon-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .subscriber-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Services Tags */
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .service-tag {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .service-tag:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-2px);
+        }
+
+        .analyst-text {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .feature-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.3;
+        }
+
+        .feature-sub {
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 4px;
+        }
+
+        /* Urgency Section */
+        .urgency-box {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(255, 0, 0, 0.05));
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .urgency-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .urgency-text {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ff4444;
+            position: relative;
+            z-index: 1;
+            animation: urgentPulse 1.5s infinite;
+        }
+
+        @keyframes urgentPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+
+        .timer {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ff4444;
+            font-family: 'Courier New', monospace;
+            margin-top: 10px;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        /* CTA Button */
+        .cta-container {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 20px 30px;
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0088cc, #00a8e8, #0088cc);
+            background-size: 200% 200%;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 136, 204, 0.4);
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(0, 212, 255, 0.6);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .button-glow {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            filter: blur(20px);
+            transition: opacity 0.3s;
+        }
+
+        .cta-button:hover + .button-glow {
+            opacity: 0.6;
+        }
+
+        /* Trust Badges */
+        .trust-section {
+            text-align: center;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+        }
+
+        .sebi-badge {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--neon-green);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--neon-green);
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            text-align: center;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        .disclaimer strong {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Animations on Scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* Floating Elements */
+        .float-element {
+            position: fixed;
+            font-size: 20px;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: floatUp 10s infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 380px) {
+            h1 { font-size: 22px; }
+            .dp { width: 120px; height: 120px; }
+            .features { gap: 8px; }
+            .feature-card { padding: 15px 8px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <a href="https://telegram.org" target="_blank">📱 Don't have Telegram yet? Try it now!</a>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="dp-container fade-in">
+                <div class="dp-glow"></div>
+                <img src="https://d1yei2z3i6k35z.cloudfront.net/13184094/699febd3b2f23_f51bcd14-0e63-4511-a9da-0e36bf71c114.jfif" alt="Official Baadshah Broking" class="dp">
+                <div class="verified-badge">✓</div>
+            </div>
+
+            <h1 class="fade-in delay-1">Join Official Baadshah Broking<br>Premium Trading Signals</h1>
+            
+            <div class="subtitle fade-in delay-2">SEBI Registered Research Analyst</div>
+            
+            <div class="subscriber-count fade-in delay-2">
+                <span class="live-dot"></span>
+                <span id="subCount">50K+ Active Traders</span>
+            </div>
+
+            <div class="services fade-in delay-3">
+                <span class="service-tag">Banknifty</span>
+                <span class="service-tag">Nifty</span>
+                <span class="service-tag">FinNifty</span>
+                <span class="service-tag">Sensex</span>
+                <span class="service-tag">Stock Options</span>
+                <span class="service-tag">Commodity</span>
+                <span class="service-tag">Equity Intraday</span>
+                <span class="service-tag">Swing</span>
+            </div>
+
+            <p class="analyst-text fade-in delay-3">
+                Calls from India's Top <span class="highlight">SEBI Registered Research Analyst</span><br>
+                Mr. Hariprasad K.
+            </p>
+
+            <p class="analyst-text fade-in delay-3" style="color: var(--neon-blue); font-weight: 600;">
+                India's best channel for Option Buying In Nifty And Banknifty
+            </p>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features fade-in delay-4">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">95%+<br>Accuracy</div>
+                <div class="feature-sub">Verified Signals</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Live<br>Updates</div>
+                <div class="feature-sub">Real-time Alerts</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <div class="feature-title">SEBI<br>Registered</div>
+                <div class="feature-sub">100% Trusted</div>
+            </div>
+        </div>
+
+        <!-- Urgency Section -->
+        <div class="urgency-box fade-in delay-4">
+            <div class="urgency-text">⏰ LINK EXPIRES IN</div>
+            <div class="timer" id="countdown">00:00:00</div>
+            <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 8px;">Limited spots available!</div>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="cta-container fade-in delay-4">
+            <button class="cta-button" onclick="joinTelegram()">
+                🔥 JOIN OUR FREE TELEGRAM CHANNEL NOW
+            </button>
+            <div class="button-glow"></div>
+        </div>
+
+        <!-- Trust Section -->
+        <div class="trust-section fade-in delay-4">
+            <div class="trust-badge">
+                <span>🔒</span>
+                <span>If you have Telegram you can view and join</span>
+            </div>
+            <div style="margin-top: 8px;">
+                <span class="sebi-badge">SEBI REGISTERED</span>
+                <span style="font-size: 11px; color: rgba(255,255,255,0.6); margin-left: 8px;">INH200009351</span>
+            </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer fade-in delay-4">
+            <strong>Disclaimer:</strong> Investments in the securities market are subject to market risks. 
+            Please read all related documents carefully before investing. Past performance is not indicative of future returns.
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Countdown Timer
+        function startCountdown() {
+            let hours = 2;
+            let minutes = 45;
+            let seconds = 30;
+            
+            const timer = document.getElementById('countdown');
+            
+            setInterval(() => {
+                if (seconds > 0) {
+                    seconds--;
+                } else {
+                    if (minutes > 0) {
+                        minutes--;
+                        seconds = 59;
+                    } else {
+                        if (hours > 0) {
+                            hours--;
+                            minutes = 59;
+                            seconds = 59;
+                        } else {
+                            hours = 2;
+                            minutes = 45;
+                            seconds = 30;
+                        }
+                    }
+                }
+                
+                timer.textContent = 
+                    String(hours).padStart(2, '0') + ':' +
+                    String(minutes).padStart(2, '0') + ':' +
+                    String(seconds).padStart(2, '0');
+            }, 1000);
+        }
+
+        // Subscriber Counter Animation
+        function animateCounter() {
+            const counter = document.getElementById('subCount');
+            let count = 48500;
+            const target = 50000 + Math.floor(Math.random() * 1000);
+            
+            const interval = setInterval(() => {
+                count += Math.floor(Math.random() * 50);
+                if (count >= target) {
+                    count = target;
+                    clearInterval(interval);
+                }
+                counter.textContent = (count / 1000).toFixed(1) + 'K+ Active Traders';
+            }, 100);
+        }
+
+        // Join Telegram Function
+        function joinTelegram() {
+            // Ripple effect
+            const btn = document.querySelector('.cta-button');
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                btn.style.transform = '';
+                window.open('https://t.me/+Vmk0cy-C1IE3YjVl', '_blank');
+            }, 200);
+        }
+
+        // Initialize
+        startCountdown();
+        animateCounter();
+
+        // Add floating chart symbols
+        const symbols = ['📈', '📉', '💹', '📊', '💰', '🚀'];
+        setInterval(() => {
+            const symbol = document.createElement('div');
+            symbol.className = 'float-element';
+            symbol.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            symbol.style.left = Math.random() * 100 + '%';
+            symbol.style.animationDuration = (8 + Math.random() * 6) + 's';
+            document.body.appendChild(symbol);
+            
+            setTimeout(() => symbol.remove(), 10000);
+        }, 3000);
+    </script>
+</body>
+</html>
